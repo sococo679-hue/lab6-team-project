@@ -53,7 +53,21 @@ bool findMaxNegative(const int b[], int n, int &maxNeg) {
 
 // Підзадача 4: заміна від'ємних елементів
 void replaceNegatives(int b[], int n) {
-    // TODO
+    int maxNeg;
+    if (!findMaxNegative(b, n, maxNeg)) {
+        cout << "У масиві немає від'ємних елементів, заміни не потрібні." << endl;
+        return;
+    }
+    int maxAll = findMax(b, n);
+    for (int i = 0; i < n; i++) {
+        if (b[i] < 0) {
+            if ((i + 1) % 2 == 0) {
+                b[i] = maxAll;   // парне місце
+            } else {
+                b[i] = maxNeg;   // непарне місце
+            }
+        }
+    }
 }
 
 int main() {
