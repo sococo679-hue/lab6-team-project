@@ -22,7 +22,10 @@ void initArray(int b[], int &n) {
 
 // Підзадача 2: виведення масиву
 void printArray(const int b[], int n) {
-    // TODO
+    for (int i = 0; i < n; i++) {
+        cout << b[i] << " ";
+    }
+    cout << endl;
 }
 
 // Підзадача 3: пошук максимального елемента
