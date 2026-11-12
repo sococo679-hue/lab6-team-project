@@ -49,7 +49,7 @@ void fillRandom(int b[], int &n) {
 // Підзадача 2: виведення масиву
 void printArray(const int b[], int n) {
     for (int i = 0; i < n; i++) {
-        cout << b[i] << " ";
+        cout << setw(4) << b[i];
     }
     cout << endl;
 }
