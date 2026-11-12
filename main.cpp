@@ -27,14 +27,25 @@ void printArray(const int b[], int n) {
 
 // Підзадача 3: пошук максимального елемента
 int findMax(const int b[], int n) {
-    // TODO
-    return 0;
+    int mx = b[0];
+    for (int i = 1; i < n; i++) {
+        if (b[i] > mx) {
+            mx = b[i];
+        }
+    }
+    return mx;
 }
 
 // Підзадача 3: пошук максимального серед від'ємних елементів
 bool findMaxNegative(const int b[], int n, int &maxNeg) {
-    // TODO
-    return false;
+    bool found = false;
+    for (int i = 0; i < n; i++) {
+        if (b[i] < 0 && (!found || b[i] > maxNeg)) {
+            maxNeg = b[i];
+            found = true;
+        }
+    }
+    return found;
 }
 
 // Підзадача 4: заміна від'ємних елементів
