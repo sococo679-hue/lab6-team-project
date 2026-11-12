@@ -20,6 +20,19 @@ void initArray(int b[], int &n) {
     }
 }
 
+// Гілка a): введення розміру та елементів масиву з клавіатури
+void readArray(int b[], int &n) {
+    cout << "Введіть розмір масиву (1.." << MAXN << "): ";
+    cin >> n;
+    if (n < 1 || n > MAXN) {
+        n = 14;
+        cout << "Некоректний розмір, використано n = 14." << endl;
+    }
+    cout << "Введіть " << n << " цілих чисел через пробіл: ";
+    for (int i = 0; i < n; i++) {
+        cin >> b[i];
+    }
+}
 // Підзадача 2: виведення масиву
 void printArray(const int b[], int n) {
     for (int i = 0; i < n; i++) {
@@ -74,7 +87,7 @@ int main() {
     int b[MAXN];
     int n = 14;
 
-    initArray(b, n);
+    readArray(b, n);
 
     cout << "Заданий масив:" << endl;
     printArray(b, n);
