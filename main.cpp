@@ -28,6 +28,12 @@ void printArray(const int b[], int n) {
     cout << endl;
 }
 
+// Гілка d): виведення елементів масиву у стовпчик
+void printColumn(const int b[], int n) {
+    for (int i = 0; i < n; i++) {
+        cout << "b[" << setw(2) << i + 1 << "] = " << setw(4) << b[i] << endl;
+    }
+}
 // Підзадача 3: пошук максимального елемента
 int findMax(const int b[], int n) {
     int mx = b[0];
@@ -83,6 +89,8 @@ int main() {
 
     cout << "Новоутворений масив:" << endl;
     printArray(b, n);
+    cout << "У стовпчик:" << endl;
+    printColumn(b, n);
 
     return 0;
 }
