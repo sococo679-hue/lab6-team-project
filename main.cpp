@@ -33,6 +33,19 @@ void readArray(int b[], int &n) {
         cin >> b[i];
     }
 }
+// Гілка b): випадкове заповнення масиву, розмір вводиться з клавіатури
+void fillRandom(int b[], int &n) {
+    cout << "Введіть розмір масиву (1.." << MAXN << "): ";
+    cin >> n;
+    if (n < 1 || n > MAXN) {
+        n = 14;
+        cout << "Некоректний розмір, використано n = 14." << endl;
+    }
+    srand((unsigned)time(nullptr));
+    for (int i = 0; i < n; i++) {
+        b[i] = rand() % 41 - 20;   // значення від -20 до 20
+    }
+}
 // Підзадача 2: виведення масиву
 void printArray(const int b[], int n) {
     for (int i = 0; i < n; i++) {
@@ -87,7 +100,16 @@ int main() {
     int b[MAXN];
     int n = 14;
 
-    readArray(b, n);
+    int mode = 1;
+    cout << "Режим: 1 - масив із коду, 2 - ввід з клавіатури, 3 - випадкові числа: ";
+    cin >> mode;
+    if (mode == 2) {
+        readArray(b, n);
+    } else if (mode == 3) {
+        fillRandom(b, n);
+    } else {
+        initArray(b, n);
+    }
 
     cout << "Заданий масив:" << endl;
     printArray(b, n);
